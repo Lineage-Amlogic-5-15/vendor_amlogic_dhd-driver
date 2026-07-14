@@ -1,0 +1,8 @@
+KERNEL_SRC ?= /lib/modules/$(shell uname -r)/build
+M ?= $(shell pwd)
+
+BCMDHD_DIR := bcmdhd.101.10.591.x
+
+modules modules_install clean:
+	$(MAKE) -C $(KERNEL_SRC)/$(M)/$(BCMDHD_DIR) M=$(M)/$(BCMDHD_DIR) KERNEL_SRC=$(KERNEL_SRC) \
+		CONFIG_BCMDHD_SDIO=y CONFIG_DHD_USE_STATIC_BUF=y $(@)
